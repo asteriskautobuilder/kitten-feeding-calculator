@@ -6,11 +6,11 @@ A small, mobile-friendly calculator for estimating kitten feeding quantities fro
 - food energy in kcal per can;
 - desired feedings per day.
 
-The calculation will be documented and grounded in published veterinary guidance. Product requirements and precise assumptions will be captured as GitHub issues before implementation.
+The calculation is documented and grounded in published veterinary guidance for kittens from weaning to about four months.
 
 ## Status
 
-Vite and Pico CSS scaffold. Calculator logic and veterinary references are planned for later issues.
+Static Vite/Pico app with Merck-based calculation logic, domain tests, source notes, and safety copy.
 
 ## Development
 
@@ -45,6 +45,14 @@ npm run preview
 ```
 
 Pico CSS is installed from npm with `@picocss/pico` and imported globally from `src/main.js`.
+
+## Voice and Visual Direction
+
+Use a knowledgeable-friend voice: warm, plain, and concise without baby-talk. Prefer labels such as "Your kitten's weight," "Calories in each can," and "Meals per day." Frame outputs as estimates, such as "About 2.1 cans each day," and make validation messages recoverable and blame-free. Jokes or puns should be rare.
+
+Keep veterinary boundaries explicit. Do not soften the weaning-to-about-four-months scope, Merck attribution, 2.5 x RER basis, rounding explanation, full-canned-food assumption, mixed-feeding caution, or guidance to ask a veterinarian when needed.
+
+Keep the visual system Pico-first. Use system fonts, Pico controls, and a narrow warm cream, ginger/coral, and botanical palette with accessible dark equivalents. Decorative details should be lightweight, text-free, and silent to assistive technology; do not add tracking assets, external fonts, custom controls, or clutter.
 
 ## Template Attribution
 
