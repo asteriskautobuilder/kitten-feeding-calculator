@@ -3,33 +3,170 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A simple veterinary-reference-based kitten feeding calculator.">
+    <meta name="description" content="A warm, veterinary-reference-based kitten feeding calculator.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8ed">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181411">
+    <meta property="og:title" content="Kitten Feeding Calculator">
+    <meta property="og:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Kitten Feeding Calculator">
+    <meta name="twitter:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
     <title>Kitten Feeding Calculator</title>
-    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main>
-      <p class="eyebrow">A tiny tool for growing cats</p>
-      <h1>Kitten Feeding Calculator</h1>
-      <p class="lede">
-        Estimate daily calories, cans per day, and portions per feeding from a
-        kitten’s weight and the calories printed on the food label.
-      </p>
+    <!--
+      Adapted structurally from Pico CSS v1 Company example:
+      https://github.com/picocss/examples/tree/fb8bc72839f3b0f3c0eb0075978c7779ca124f4e/v1-company
+    -->
+    <nav class="container">
+      <ul>
+        <li><strong>Kitten Feeding Calculator</strong></li>
+      </ul>
+      <ul>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#status">Status</a></li>
+      </ul>
+    </nav>
 
-      <section aria-labelledby="status-heading">
-        <h2 id="status-heading">Coming soon</h2>
-        <p>
-          We’re defining the calculator’s requirements and veterinary references
-          before wiring up the math. No nutritional guesswork in a cute costume.
-        </p>
-      </section>
+    <header class="container">
+      <hgroup>
+        <h1>Kitten Feeding Calculator</h1>
+        <p>Estimate today's canned-food portions with clear math and gentle guardrails.</p>
+      </hgroup>
+    </header>
 
-      <footer>
-        <p>
-          This tool will provide estimates for discussion with your veterinarian,
-          not individualized veterinary advice.
-        </p>
-      </footer>
+    <main class="container">
+      <div class="grid">
+        <article id="calculator" aria-labelledby="calculator-heading">
+          <h2 id="calculator-heading">Plan today's portions</h2>
+          <p class="scope-note">For weaned kittens up to about four months, using current weight and label calories.</p>
+          <noscript>
+            <p class="noscript-note">
+              The interactive estimate needs JavaScript. You can still use the calculation basis below
+              and check the safety note before changing your kitten's meals.
+            </p>
+          </noscript>
+          <form id="feeding-calculator-form" aria-describedby="form-feedback" novalidate>
+            <label for="kitten-weight">Your kitten's weight</label>
+            <input
+              id="kitten-weight"
+              name="weight"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              step="0.01"
+              required
+            >
+            <small>Use their current weight, not a goal weight.</small>
+
+            <label for="weight-unit">Weight unit</label>
+            <select id="weight-unit" name="unit" required>
+              <option value="lb">Pounds (lb)</option>
+              <option value="kg">Kilograms (kg)</option>
+            </select>
+
+            <label for="food-energy">Calories in each can</label>
+            <input
+              id="food-energy"
+              name="kcalPerCan"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              step="0.1"
+              required
+            >
+            <small>Check the food label for kcal per can.</small>
+
+            <label for="feedings-per-day">Meals per day</label>
+            <input
+              id="feedings-per-day"
+              name="feedingsPerDay"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="12"
+              step="1"
+              required
+            >
+            <small>Use a whole number from 1 to 12.</small>
+
+            <p id="form-feedback" class="form-feedback" role="alert" aria-live="assertive"></p>
+
+            <button type="submit">Estimate portions</button>
+          </form>
+        </article>
+
+        <article id="results" aria-labelledby="results-heading">
+          <h2 id="results-heading">Portion estimate</h2>
+          <p id="results-status" role="status" aria-live="polite">
+            Add your kitten's details to see a gentle starting estimate.
+          </p>
+          <dl class="results-list">
+            <div>
+              <dt>Estimated daily calories</dt>
+              <dd>
+                <output id="daily-kcal" name="dailyKcal" for="kitten-weight weight-unit food-energy feedings-per-day">Waiting for details</output>
+              </dd>
+            </div>
+            <div>
+              <dt>Estimated cans each day</dt>
+              <dd>
+                <output id="cans-per-day" name="cansPerDay" for="kitten-weight weight-unit food-energy feedings-per-day">Waiting for details</output>
+              </dd>
+            </div>
+            <div>
+              <dt>Estimated can per meal</dt>
+              <dd>
+                <output id="cans-per-feeding" name="cansPerFeeding" for="kitten-weight weight-unit food-energy feedings-per-day">Waiting for details</output>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <article id="references" aria-labelledby="references-heading">
+          <h2 id="references-heading">Calculation basis</h2>
+          <p>
+            This estimate is for kittens from weaning to about four months. It uses the
+            <a href="https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats">
+              Merck Veterinary Manual Daily Maintenance Energy Requirements for Dogs and Cats
+            </a>
+            healthy-kitten factor: 2.5 × RER.
+          </p>
+          <p>
+            Enter your kitten's current weight and the kcal/can from the specific food label.
+            RER = 70 × weight(kg)^0.75; daily kcal = 2.5 × RER; cans/day = daily
+            kcal ÷ label kcal/can; cans/feeding = cans/day ÷ feedings/day.
+          </p>
+          <p>
+            Daily kcal is shown as a whole number, and can quantities are shown to two
+            decimals. Internal calculations stay unrounded until display.
+          </p>
+          <p>
+            Cans/day assumes canned food supplies your kitten's full daily calories. If you
+            also feed dry food, treats, or other calories, count them within that daily total
+            instead of adding them on top.
+          </p>
+        </article>
+
+        <article id="status" aria-labelledby="status-heading">
+          <h2 id="status-heading">Safety note</h2>
+          <p>
+            These estimates do not replace individualized veterinary advice. Ask a veterinarian
+            about illness, poor appetite, unusual growth, special diets, mixed-feeding
+            uncertainty, or any age outside the weaning-to-about-four-months scope.
+          </p>
+        </article>
+      </div>
     </main>
+
+    <footer class="container">
+      <small>
+        Estimates do not replace individualized veterinary advice.
+      </small>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
