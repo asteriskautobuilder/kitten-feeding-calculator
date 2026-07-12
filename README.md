@@ -46,6 +46,16 @@ npm run preview
 
 Pico CSS is installed from npm with `@picocss/pico` and imported globally from `src/main.js`.
 
+## Deployment
+
+GitHub Pages deployment is configured through GitHub Actions. The workflow runs on pushes to `main` and can also be started manually with `workflow_dispatch`.
+
+The deployment job installs from the lockfile with `npm ci`, then requires `npm test` and `npm run build` to pass before uploading the generated `dist` artifact to GitHub Pages.
+
+Vite uses the repository base path `/kitten-feeding-calculator/` so built assets resolve under the GitHub Pages project URL. Issue and milestone branch pull requests do not deploy; production deployment happens only after a reviewed merge to `main`.
+
+Release checklist for issue #7: before the release merge or first workflow run, a maintainer must switch the repository GitHub Pages setting from legacy branch publishing (`main` / root) to GitHub Actions. In the GitHub UI, use Settings -> Pages -> Build and deployment -> Source -> GitHub Actions, or make the equivalent API setting change.
+
 ## Voice and Visual Direction
 
 Use a knowledgeable-friend voice: warm, plain, and concise without baby-talk. Prefer labels such as "Your kitten's weight," "Calories in each can," and "Meals per day." Frame outputs as estimates, such as "About 2.1 cans each day," and make validation messages recoverable and blame-free. Jokes or puns should be rare.
