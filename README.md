@@ -26,7 +26,7 @@ Start the local development server:
 npm run dev
 ```
 
-Run the current test placeholder:
+Run automated tests:
 
 ```bash
 npm test
