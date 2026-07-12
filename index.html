@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A warm, veterinary-reference-based kitten feeding calculator.">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8ed">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181411">
+    <meta property="og:title" content="Kitten Feeding Calculator">
+    <meta property="og:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Kitten Feeding Calculator">
+    <meta name="twitter:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
     <title>Kitten Feeding Calculator</title>
   </head>
   <body>
@@ -34,6 +42,13 @@
       <div class="grid">
         <article id="calculator" aria-labelledby="calculator-heading">
           <h2 id="calculator-heading">Plan today's portions</h2>
+          <p class="scope-note">For weaned kittens up to about four months, using current weight and label calories.</p>
+          <noscript>
+            <p class="noscript-note">
+              The interactive estimate needs JavaScript. You can still use the calculation basis below
+              and check the safety note before changing your kitten's meals.
+            </p>
+          </noscript>
           <form id="feeding-calculator-form" aria-describedby="form-feedback" novalidate>
             <label for="kitten-weight">Your kitten's weight</label>
             <input
