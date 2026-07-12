@@ -1,0 +1,27 @@
+body {
+  min-height: 100vh;
+}
+
+body > nav {
+  padding-block: 1rem;
+}
+
+body > header {
+  padding-block: 3rem 2rem;
+}
+
+main {
+  padding-bottom: 3rem;
+}
+
+form {
+  margin-top: 1.5rem;
+}
+
+aside ul {
+  padding-left: 1.25rem;
+}
+
+body > footer {
+  padding-block: 2rem;
+}
