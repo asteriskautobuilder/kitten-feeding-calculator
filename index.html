@@ -3,17 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A warm, veterinary-reference-based kitten feeding calculator.">
+    <meta name="description" content="GladeRunner’s warm, veterinary-reference-based kitten feeding calculator.">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8ed">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181411">
-    <meta property="og:title" content="Kitten Feeding Calculator">
+    <meta name="theme-color" content="#fff8ed">
+    <link rel="icon" type="image/png" href="%BASE_URL%mecha-juniper.png">
+    <meta property="og:title" content="GladeRunner’s Kitten Feeding Calculator">
     <meta property="og:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Kitten Feeding Calculator">
+    <meta name="twitter:title" content="GladeRunner’s Kitten Feeding Calculator">
     <meta name="twitter:description" content="Estimate canned-food portions for young kittens with clear math and gentle guardrails.">
-    <title>Kitten Feeding Calculator</title>
+    <title>GladeRunner’s Kitten Feeding Calculator</title>
+    <script>
+      (() => {
+        const key = 'gladerunner-kitten-theme';
+        let preference = 'light';
+        try {
+          const stored = localStorage.getItem(key);
+          if (['light', 'dark', 'system'].includes(stored)) preference = stored;
+        } catch {}
+        let theme = preference;
+        if (preference === 'system') {
+          try { theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+          catch { theme = 'light'; }
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#181411' : '#fff8ed';
+      })();
+    </script>
   </head>
   <body>
     <!--
@@ -21,25 +38,40 @@
       https://github.com/picocss/examples/tree/fb8bc72839f3b0f3c0eb0075978c7779ca124f4e/v1-company
     -->
     <nav class="container">
-      <ul>
-        <li><strong>Kitten Feeding Calculator</strong></li>
+      <ul class="brand-list">
+        <li><img class="brand-logo" src="%BASE_URL%mecha-juniper.png" alt="Mecha Juniper, GladeRunner’s robot cat mascot"></li>
+        <li><strong>GladeRunner’s Kitten Feeding Calculator</strong></li>
       </ul>
       <ul>
         <li><a href="#calculator">Calculator</a></li>
         <li><a href="#references">References</a></li>
         <li><a href="#status">Status</a></li>
+        <li class="theme-control">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select" aria-label="Color theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+        </li>
       </ul>
     </nav>
 
     <header class="container">
       <hgroup>
-        <h1>Kitten Feeding Calculator</h1>
+        <h1>GladeRunner’s Kitten Feeding Calculator</h1>
         <p>Estimate today's canned-food portions with clear math and gentle guardrails.</p>
       </hgroup>
     </header>
 
     <main class="container">
       <div class="grid">
+        <article class="mascot-story" aria-labelledby="mascot-heading">
+          <div>
+            <h2 id="mascot-heading">Meet Mecha Juniper ™️</h2>
+            <p>Juniper was Doug’s beloved cat, and she loved food. That makes her the perfect mascot for a kitten feeding calculator built with care.</p>
+          </div>
+        </article>
         <article id="calculator" aria-labelledby="calculator-heading">
           <h2 id="calculator-heading">Plan today's portions</h2>
           <p class="scope-note">For weaned kittens up to about four months, using current weight and label calories.</p>
@@ -164,7 +196,7 @@
 
     <footer class="container">
       <small>
-        Estimates do not replace individualized veterinary advice.
+        A small GladeRunner project. Estimates do not replace individualized veterinary advice.
       </small>
     </footer>
     <script type="module" src="/src/main.js"></script>

@@ -1,5 +1,4 @@
 /* Issue #8: warm kitten voice on top of Pico, with accessible light/dark tokens. */
-:root:not([data-theme="dark"]),
 [data-theme="light"] {
   --pico-background-color: #fff8ed;
   --pico-color: #332820;
@@ -29,39 +28,6 @@
   --pico-del-color: #8f321f;
   --kitten-leaf: #386a4a;
   --kitten-soft-accent: #f7dbc1;
-}
-
-@media only screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --pico-background-color: #181411;
-    --pico-color: #f3ece4;
-    --pico-muted-color: #cdbfb3;
-    --pico-muted-border-color: #4a372d;
-    --pico-primary: #ffb28a;
-    --pico-primary-background: #f08a61;
-    --pico-primary-border: #f08a61;
-    --pico-primary-hover: #ffd0b6;
-    --pico-primary-hover-background: #ff9c72;
-    --pico-primary-hover-border: #ff9c72;
-    --pico-primary-focus: rgba(255, 178, 138, 0.38);
-    --pico-primary-inverse: #24120c;
-    --pico-h1-color: #fff7ef;
-    --pico-h2-color: #fff1e6;
-    --pico-card-background-color: #231b16;
-    --pico-card-border-color: #4a372d;
-    --pico-card-sectioning-background-color: #2c211a;
-    --pico-form-element-background-color: #211916;
-    --pico-form-element-active-background-color: #2a201b;
-    --pico-form-element-border-color: #5d4639;
-    --pico-form-element-active-border-color: #ffb28a;
-    --pico-form-element-focus-color: #ffb28a;
-    --pico-form-element-invalid-border-color: #ffad95;
-    --pico-form-element-invalid-active-border-color: #ffc3ad;
-    --pico-form-element-invalid-focus-color: #ffc3ad;
-    --pico-del-color: #ffad95;
-    --kitten-leaf: #a9d6b5;
-    --kitten-soft-accent: #4a3024;
-  }
 }
 
 [data-theme="dark"] {
@@ -108,6 +74,34 @@ body > nav ul:last-child {
   justify-content: flex-end;
 }
 
+.brand-list {
+  align-items: center;
+  min-width: min(100%, 24rem);
+}
+
+.brand-logo {
+  width: 4.5rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-control label,
+.theme-control select {
+  margin: 0;
+}
+
+.theme-control select {
+  width: auto;
+  min-width: 7rem;
+  padding-block: 0.35rem;
+}
+
 body > header {
   padding-block: 3rem 2rem;
 }
@@ -138,6 +132,20 @@ main {
 
 article {
   min-width: 0;
+}
+
+.mascot-story {
+  grid-column: 1 / -1;
+  border-left: 0.3rem solid var(--kitten-leaf);
+}
+
+.mascot-story h2 {
+  margin-bottom: 0.5rem;
+}
+
+.mascot-story p {
+  max-width: 65ch;
+  margin-bottom: 0;
 }
 
 form {
@@ -254,6 +262,15 @@ body > footer {
   body > nav ul,
   body > nav ul:last-child {
     justify-content: flex-start;
+  }
+
+  .brand-list {
+    min-width: 100%;
+  }
+
+  .brand-logo {
+    width: 3.75rem;
+    height: 3.5rem;
   }
 
   body > header {

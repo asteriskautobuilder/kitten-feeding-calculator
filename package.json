@@ -7,12 +7,15 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "vitest run",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@picocss/pico": "^2.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "vite": "^7.0.4",
     "vitest": "^4.1.10"
   }

@@ -1,4 +1,4 @@
-# Kitten Feeding Calculator
+# GladeRunner’s Kitten Feeding Calculator
 
 A small, mobile-friendly calculator for estimating kitten feeding quantities from:
 
@@ -8,9 +8,11 @@ A small, mobile-friendly calculator for estimating kitten feeding quantities fro
 
 The calculation is documented and grounded in published veterinary guidance for kittens from weaning to about four months.
 
+The app features **Mecha Juniper ™️**, inspired by Doug’s beloved food-loving cat Juniper, using a local transparent PNG with no external tracking. Its accessible Light, Dark, and System theme selector defaults first-time visitors to Light and remembers explicit choices across visits.
+
 ## Status
 
-Static Vite/Pico app with Merck-based calculation logic, domain tests, source notes, and safety copy.
+Static Vite/Pico app with GladeRunner branding, Merck-based calculation logic, domain and browser tests, source notes, and safety copy.
 
 ## Development
 
@@ -31,6 +33,8 @@ Run automated tests:
 ```bash
 npm test
 ```
+
+The browser suite uses Playwright Chromium. Install it once with `npx playwright install chromium` if it is not already available.
 
 Build the production bundle:
 

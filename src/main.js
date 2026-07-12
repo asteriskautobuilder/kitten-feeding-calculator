@@ -1,9 +1,12 @@
 import '@picocss/pico/css/pico.min.css';
 import './styles.css';
+import { initializeTheme } from './theme.js'
 import {
   calculateKittenFeeding,
   roundFeedingForDisplay,
 } from './domain/feedingCalculator.js'
+
+initializeTheme()
 
 const form = document.querySelector('#feeding-calculator-form')
 const formFeedback = document.querySelector('#form-feedback')
