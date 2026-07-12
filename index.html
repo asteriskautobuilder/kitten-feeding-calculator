@@ -111,16 +111,34 @@
         <article id="references" aria-labelledby="references-heading">
           <h2 id="references-heading">Calculation basis</h2>
           <p>
-            The estimate uses the tested kitten feeding formula in this project. Calculation
-            references will be documented in the next safety copy pass.
+            This calculator is for kittens from weaning to about four months. It uses the
+            <a href="https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats">
+              Merck Veterinary Manual Daily Maintenance Energy Requirements for Dogs and Cats
+            </a>
+            healthy-kitten factor: 2.5 × RER.
+          </p>
+          <p>
+            Enter the kitten's current weight and the kcal/can from the specific food label.
+            RER = 70 × weight(kg)^0.75; daily kcal = 2.5 × RER; cans/day = daily
+            kcal ÷ label kcal/can; cans/feeding = cans/day ÷ feedings/day.
+          </p>
+          <p>
+            Daily kcal is shown as a whole number, and can quantities are shown to two
+            decimals. Internal calculations stay unrounded until display.
+          </p>
+          <p>
+            Cans/day assumes canned food supplies the kitten's full daily calories. Dry food,
+            treats, or other food calories must be counted within that daily total, not added
+            on top.
           </p>
         </article>
 
         <article id="status" aria-labelledby="status-heading">
           <h2 id="status-heading">Safety note</h2>
           <p>
-            This project provides general estimates for discussion with your veterinarian and does
-            not replace individualized veterinary advice.
+            These estimates do not replace individualized veterinary advice. Ask a veterinarian
+            for illness, poor appetite, unusual growth, special diets, mixed-feeding
+            uncertainty, or age outside the weaning-to-about-four-months scope.
           </p>
         </article>
       </div>
@@ -128,8 +146,7 @@
 
     <footer class="container">
       <small>
-        This project provides general estimates for discussion with your veterinarian and does not
-        replace individualized veterinary advice.
+        Estimates do not replace individualized veterinary advice.
       </small>
     </footer>
     <script type="module" src="/src/main.js"></script>
