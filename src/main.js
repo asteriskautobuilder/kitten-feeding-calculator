@@ -16,15 +16,15 @@ const outputs = {
   cansPerFeeding: document.querySelector('#cans-per-feeding'),
 }
 
-function clearResults(statusText = 'Enter values to calculate an estimate.') {
-  outputs.dailyKcal.textContent = 'Not calculated'
-  outputs.cansPerDay.textContent = 'Not calculated'
-  outputs.cansPerFeeding.textContent = 'Not calculated'
+function clearResults(statusText = 'Add your kitten\'s details to see a gentle starting estimate.') {
+  outputs.dailyKcal.textContent = 'Waiting for details'
+  outputs.cansPerDay.textContent = 'Waiting for details'
+  outputs.cansPerFeeding.textContent = 'Waiting for details'
   resultsStatus.textContent = statusText
 }
 
 function showInvalidState(message) {
-  clearResults('Fix the highlighted inputs to calculate a new estimate.')
+  clearResults('Adjust the highlighted details to refresh the estimate.')
   formFeedback.textContent = message
 }
 
@@ -44,11 +44,11 @@ function validateFeedingsPerDay(feedingsPerDay) {
   const max = Number(feedingsInput.max)
 
   if (!Number.isInteger(feedingsPerDay)) {
-    return 'Feedings per day must be a whole number.'
+    return 'Meals per day needs to be a whole number.'
   }
 
   if (feedingsPerDay < min || feedingsPerDay > max) {
-    return `Feedings per day must be between ${min} and ${max}.`
+    return `Meals per day can be any whole number from ${min} to ${max}.`
   }
 
   return ''
@@ -61,7 +61,7 @@ form.addEventListener('submit', (event) => {
   feedingsInput.setCustomValidity('')
 
   if (!form.checkValidity()) {
-    showInvalidState('Enter positive values in each required field.')
+    showInvalidState('Add positive numbers for each required detail, then try again.')
     form.reportValidity()
     return
   }
@@ -81,11 +81,11 @@ form.addEventListener('submit', (event) => {
       calculateKittenFeeding(calculatorValues),
     )
 
-    outputs.dailyKcal.textContent = `${result.dailyKcal} kcal`
-    outputs.cansPerDay.textContent = result.cansPerDay
-    outputs.cansPerFeeding.textContent = result.cansPerFeeding
-    resultsStatus.textContent = 'Estimate updated.'
+    outputs.dailyKcal.textContent = `About ${result.dailyKcal} kcal each day`
+    outputs.cansPerDay.textContent = `About ${result.cansPerDay} cans each day`
+    outputs.cansPerFeeding.textContent = `About ${result.cansPerFeeding} can per meal`
+    resultsStatus.textContent = 'Portion estimate updated.'
   } catch (error) {
-    showInvalidState('Check the values and try the calculation again.')
+    showInvalidState('Check the details and try the estimate again.')
   }
 })
