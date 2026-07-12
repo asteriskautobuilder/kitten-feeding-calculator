@@ -18,8 +18,41 @@ form {
   margin-top: 1.5rem;
 }
 
-aside ul {
-  padding-left: 1.25rem;
+.grid {
+  align-items: start;
+}
+
+.form-feedback {
+  min-height: 1.5rem;
+  color: var(--pico-del-color);
+}
+
+.results-list {
+  margin-bottom: 0;
+}
+
+.results-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+.results-list > div:last-child {
+  border-bottom: 0;
+}
+
+.results-list dt,
+.results-list dd {
+  margin: 0;
+}
+
+.results-list dd {
+  font-weight: 700;
+  text-align: right;
 }
 
 body > footer {

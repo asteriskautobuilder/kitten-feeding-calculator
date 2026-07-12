@@ -32,44 +32,98 @@
 
     <main class="container">
       <div class="grid">
-        <section id="calculator" aria-labelledby="calculator-heading">
+        <article id="calculator" aria-labelledby="calculator-heading">
           <h2 id="calculator-heading">Calculator workspace</h2>
-          <p>
-            The future calculator will collect kitten weight, food calories, and feeding schedule
-            details here. For now, this shell keeps the page ready for tested logic in the next issues.
-          </p>
-          <form>
+          <form id="feeding-calculator-form" aria-describedby="form-feedback" novalidate>
             <label for="kitten-weight">Kitten weight</label>
-            <input id="kitten-weight" name="kitten-weight" type="text" placeholder="Coming soon" disabled>
+            <input
+              id="kitten-weight"
+              name="weight"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              step="0.01"
+              required
+            >
+
+            <label for="weight-unit">Weight unit</label>
+            <select id="weight-unit" name="unit" required>
+              <option value="lb">Pounds (lb)</option>
+              <option value="kg">Kilograms (kg)</option>
+            </select>
 
             <label for="food-energy">Food calories per can</label>
-            <input id="food-energy" name="food-energy" type="text" placeholder="Coming soon" disabled>
+            <input
+              id="food-energy"
+              name="kcalPerCan"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              step="0.1"
+              required
+            >
 
-            <button type="button" disabled>Calculate later</button>
+            <label for="feedings-per-day">Feedings per day</label>
+            <input
+              id="feedings-per-day"
+              name="feedingsPerDay"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="12"
+              step="1"
+              required
+            >
+
+            <p id="form-feedback" class="form-feedback" role="alert" aria-live="assertive"></p>
+
+            <button type="submit">Calculate</button>
           </form>
-        </section>
+        </article>
 
-        <aside id="references" aria-labelledby="references-heading">
-          <h2 id="references-heading">Reference notes</h2>
-          <p>
-            Veterinary sources, assumptions, and safety copy will be documented before any estimates
-            are shown.
+        <article id="results" aria-labelledby="results-heading">
+          <h2 id="results-heading">Results</h2>
+          <p id="results-status" role="status" aria-live="polite">
+            Enter values to calculate an estimate.
           </p>
-          <ul>
-            <li>Formula decisions are pending.</li>
-            <li>Inputs and output wording will be reviewed.</li>
-            <li>Results will remain estimates, not individualized advice.</li>
-          </ul>
-        </aside>
-      </div>
+          <dl class="results-list">
+            <div>
+              <dt>Daily calories</dt>
+              <dd>
+                <output id="daily-kcal" name="dailyKcal" for="kitten-weight weight-unit food-energy feedings-per-day">Not calculated</output>
+              </dd>
+            </div>
+            <div>
+              <dt>Cans per day</dt>
+              <dd>
+                <output id="cans-per-day" name="cansPerDay" for="kitten-weight weight-unit food-energy feedings-per-day">Not calculated</output>
+              </dd>
+            </div>
+            <div>
+              <dt>Cans per feeding</dt>
+              <dd>
+                <output id="cans-per-feeding" name="cansPerFeeding" for="kitten-weight weight-unit food-energy feedings-per-day">Not calculated</output>
+              </dd>
+            </div>
+          </dl>
+        </article>
 
-      <section id="status" aria-labelledby="status-heading">
-        <h2 id="status-heading">Coming next</h2>
-        <p>
-          This scaffold establishes the build pipeline, Pico CSS styling, and semantic structure.
-          Later work will add calculation tests, accessible interactions, and veterinary references.
-        </p>
-      </section>
+        <article id="references" aria-labelledby="references-heading">
+          <h2 id="references-heading">Calculation basis</h2>
+          <p>
+            The estimate uses the tested kitten feeding formula in this project. Calculation
+            references will be documented in the next safety copy pass.
+          </p>
+        </article>
+
+        <article id="status" aria-labelledby="status-heading">
+          <h2 id="status-heading">Safety note</h2>
+          <p>
+            This project provides general estimates for discussion with your veterinarian and does
+            not replace individualized veterinary advice.
+          </p>
+        </article>
+      </div>
     </main>
 
     <footer class="container">
