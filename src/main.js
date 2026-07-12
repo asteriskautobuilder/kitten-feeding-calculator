@@ -60,8 +60,20 @@ form.addEventListener('submit', (event) => {
   formFeedback.textContent = ''
   feedingsInput.setCustomValidity('')
 
+  if (feedingsInput.value !== '') {
+    const feedingsError = validateFeedingsPerDay(Number(feedingsInput.value))
+
+    if (feedingsError) {
+      feedingsInput.setCustomValidity(feedingsError)
+    }
+  }
+
   if (!form.checkValidity()) {
-    showInvalidState('Add positive numbers for each required detail, then try again.')
+    const message = feedingsInput.validity.customError
+      ? feedingsInput.validationMessage
+      : 'Add positive numbers for each required detail, then try again.'
+
+    showInvalidState(message)
     form.reportValidity()
     return
   }

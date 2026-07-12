@@ -54,7 +54,7 @@ The deployment job installs from the lockfile with `npm ci`, then requires `npm 
 
 Vite uses the repository base path `/kitten-feeding-calculator/` so built assets resolve under the GitHub Pages project URL. Issue and milestone branch pull requests do not deploy; production deployment happens only after a reviewed merge to `main`.
 
-Release checklist for issue #7: before the release merge or first workflow run, a maintainer must switch the repository GitHub Pages setting from legacy branch publishing (`main` / root) to GitHub Actions. In the GitHub UI, use Settings -> Pages -> Build and deployment -> Source -> GitHub Actions, or make the equivalent API setting change.
+The repository GitHub Pages build and deployment source is set to GitHub Actions. Local production-preview smoke checks can verify the bundled app before release, but live Pages smoke remains a post-release gate after the reviewed milestone-to-main merge runs the Pages workflow.
 
 ## Voice and Visual Direction
 
