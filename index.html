@@ -4,32 +4,80 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A simple veterinary-reference-based kitten feeding calculator.">
+    <meta name="color-scheme" content="light dark">
     <title>Kitten Feeding Calculator</title>
-    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main>
-      <p class="eyebrow">A tiny tool for growing cats</p>
-      <h1>Kitten Feeding Calculator</h1>
-      <p class="lede">
-        Estimate daily calories, cans per day, and portions per feeding from a
-        kitten’s weight and the calories printed on the food label.
-      </p>
+    <!--
+      Adapted structurally from Pico CSS v1 Company example:
+      https://github.com/picocss/examples/tree/fb8bc72839f3b0f3c0eb0075978c7779ca124f4e/v1-company
+    -->
+    <nav class="container">
+      <ul>
+        <li><strong>Kitten Feeding Calculator</strong></li>
+      </ul>
+      <ul>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#status">Status</a></li>
+      </ul>
+    </nav>
 
-      <section aria-labelledby="status-heading">
-        <h2 id="status-heading">Coming soon</h2>
+    <header class="container">
+      <hgroup>
+        <h1>Kitten Feeding Calculator</h1>
+        <p>A friendly foundation for estimating feeding portions from clear veterinary references.</p>
+      </hgroup>
+    </header>
+
+    <main class="container">
+      <div class="grid">
+        <section id="calculator" aria-labelledby="calculator-heading">
+          <h2 id="calculator-heading">Calculator workspace</h2>
+          <p>
+            The future calculator will collect kitten weight, food calories, and feeding schedule
+            details here. For now, this shell keeps the page ready for tested logic in the next issues.
+          </p>
+          <form>
+            <label for="kitten-weight">Kitten weight</label>
+            <input id="kitten-weight" name="kitten-weight" type="text" placeholder="Coming soon" disabled>
+
+            <label for="food-energy">Food calories per can</label>
+            <input id="food-energy" name="food-energy" type="text" placeholder="Coming soon" disabled>
+
+            <button type="button" disabled>Calculate later</button>
+          </form>
+        </section>
+
+        <aside id="references" aria-labelledby="references-heading">
+          <h2 id="references-heading">Reference notes</h2>
+          <p>
+            Veterinary sources, assumptions, and safety copy will be documented before any estimates
+            are shown.
+          </p>
+          <ul>
+            <li>Formula decisions are pending.</li>
+            <li>Inputs and output wording will be reviewed.</li>
+            <li>Results will remain estimates, not individualized advice.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section id="status" aria-labelledby="status-heading">
+        <h2 id="status-heading">Coming next</h2>
         <p>
-          We’re defining the calculator’s requirements and veterinary references
-          before wiring up the math. No nutritional guesswork in a cute costume.
+          This scaffold establishes the build pipeline, Pico CSS styling, and semantic structure.
+          Later work will add calculation tests, accessible interactions, and veterinary references.
         </p>
       </section>
-
-      <footer>
-        <p>
-          This tool will provide estimates for discussion with your veterinarian,
-          not individualized veterinary advice.
-        </p>
-      </footer>
     </main>
+
+    <footer class="container">
+      <small>
+        This project provides general estimates for discussion with your veterinarian and does not
+        replace individualized veterinary advice.
+      </small>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
